@@ -50,7 +50,7 @@ Data: 25/11/2026.
 | Restrição CHECK | Aprovado |
 | Restrição NOT NULL | Aprovado |
 | Restrição FOREIGN KEY | Aprovado |
-| Restauração com ROLLBACK | Aprovado parcialmente — contagem final pendente |
+| Restauração com ROLLBACK | Aprovado |
 
 ## Execução
 
