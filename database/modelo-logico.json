@@ -1,0 +1,1720 @@
+{
+  "projectName": "Novo Modelo Conceitual",
+  "mode": "logical",
+  "conceptual": {
+    "projectName": "Novo Modelo Conceitual",
+    "nodes": [
+      {
+        "id": "nd_n4k10ln",
+        "type": "entity",
+        "name": "Usuario",
+        "x": 0,
+        "y": 416,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_zi5dvbt",
+          "nd_gjkmywh",
+          "nd_4yw7mxl",
+          "nd_e4ei26g"
+        ]
+      },
+      {
+        "id": "nd_aac342m",
+        "type": "entity",
+        "name": "Categoria",
+        "x": 598,
+        "y": 416,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_3ko5gom",
+          "nd_oe16kz4"
+        ]
+      },
+      {
+        "id": "nd_yv4ytju",
+        "type": "entity",
+        "name": "Meta",
+        "x": 286,
+        "y": 676,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_k3ogpbt",
+          "nd_2ocid99",
+          "nd_1jjcjer",
+          "nd_eavigsp",
+          "nd_dvtcn7q"
+        ]
+      },
+      {
+        "id": "nd_tw2jij4",
+        "type": "entity",
+        "name": "Tarefa",
+        "x": 0,
+        "y": 936,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_vnrqlwj",
+          "nd_lc52t7k",
+          "nd_1cd6ket",
+          "nd_4opc1zw",
+          "nd_wlfyroh",
+          "nd_27u9go6"
+        ]
+      },
+      {
+        "id": "nd_m0nefw1",
+        "type": "entity",
+        "name": "Tecnologia",
+        "x": 598,
+        "y": 936,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_w1tra1k",
+          "nd_excszx4"
+        ]
+      },
+      {
+        "id": "nd_zi5dvbt",
+        "type": "attribute",
+        "name": "id",
+        "x": 78,
+        "y": 494,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_3ko5gom",
+        "type": "attribute",
+        "name": "id",
+        "x": 520,
+        "y": 468,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_k3ogpbt",
+        "type": "attribute",
+        "name": "id",
+        "x": 78,
+        "y": 650,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_1cd6ket",
+        "type": "attribute",
+        "name": "id",
+        "x": 104,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_w1tra1k",
+        "type": "attribute",
+        "name": "id",
+        "x": 676,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_gjkmywh",
+        "type": "attribute",
+        "name": "nome",
+        "x": 0,
+        "y": 494,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_4yw7mxl",
+        "type": "attribute",
+        "name": "email",
+        "x": -78,
+        "y": 494,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_e4ei26g",
+        "type": "attribute",
+        "name": "senha_hash",
+        "x": -182,
+        "y": 494,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 80,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_2ocid99",
+        "type": "attribute",
+        "name": "titulo",
+        "x": 78,
+        "y": 702,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 42,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_1jjcjer",
+        "type": "attribute",
+        "name": "prazo",
+        "x": 442,
+        "y": 650,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_eavigsp",
+        "type": "attribute",
+        "name": "prioridade",
+        "x": 442,
+        "y": 676,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 70,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_dvtcn7q",
+        "type": "attribute",
+        "name": "progresso",
+        "x": 442,
+        "y": 728,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 70,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_oe16kz4",
+        "type": "attribute",
+        "name": "nome",
+        "x": 676,
+        "y": 468,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_lc52t7k",
+        "type": "attribute",
+        "name": "titulo",
+        "x": -26,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 42,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_4opc1zw",
+        "type": "attribute",
+        "name": "prazo",
+        "x": -104,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_vnrqlwj",
+        "type": "attribute",
+        "name": "status",
+        "x": 26,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 47,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_wlfyroh",
+        "type": "attribute",
+        "name": "minutos",
+        "x": -182,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 57,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_27u9go6",
+        "type": "attribute",
+        "name": "criada_em",
+        "x": -260,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 71,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_excszx4",
+        "type": "attribute",
+        "name": "nome",
+        "x": 520,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_ebfqpx5",
+        "type": "relationship",
+        "name": "Possui",
+        "x": 104,
+        "y": 572,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 118,
+          "h": 74
+        }
+      },
+      {
+        "id": "nd_zyu9bcx",
+        "type": "relationship",
+        "name": "Classifica",
+        "x": 494,
+        "y": 572,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 118,
+          "h": 74
+        }
+      },
+      {
+        "id": "nd_tp9z76i",
+        "type": "relationship",
+        "name": "Contem",
+        "x": 104,
+        "y": 806,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 118,
+          "h": 74
+        }
+      },
+      {
+        "id": "nd_ylxuxyp",
+        "type": "relationship",
+        "name": "Utiliza",
+        "x": 494,
+        "y": 806,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 118,
+          "h": 74
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "ed_1eqft55",
+        "from": "nd_n4k10ln",
+        "to": "nd_zi5dvbt",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_t3rh315",
+        "from": "nd_aac342m",
+        "to": "nd_3ko5gom",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_wwefjln",
+        "from": "nd_yv4ytju",
+        "to": "nd_k3ogpbt",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_30uo46j",
+        "from": "nd_tw2jij4",
+        "to": "nd_1cd6ket",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_ujzwku1",
+        "from": "nd_m0nefw1",
+        "to": "nd_w1tra1k",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_kydhlmx",
+        "from": "nd_n4k10ln",
+        "to": "nd_gjkmywh",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_qts6a91",
+        "from": "nd_n4k10ln",
+        "to": "nd_4yw7mxl",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_0erxj0e",
+        "from": "nd_n4k10ln",
+        "to": "nd_e4ei26g",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_h5my47v",
+        "from": "nd_yv4ytju",
+        "to": "nd_2ocid99",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_5dvg0hs",
+        "from": "nd_yv4ytju",
+        "to": "nd_1jjcjer",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_d4kujmk",
+        "from": "nd_yv4ytju",
+        "to": "nd_eavigsp",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_urw0tmy",
+        "from": "nd_yv4ytju",
+        "to": "nd_dvtcn7q",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_yentcgv",
+        "from": "nd_aac342m",
+        "to": "nd_oe16kz4",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_rvlksdi",
+        "from": "nd_tw2jij4",
+        "to": "nd_lc52t7k",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_cjh1cc7",
+        "from": "nd_tw2jij4",
+        "to": "nd_4opc1zw",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_gqh13ih",
+        "from": "nd_tw2jij4",
+        "to": "nd_vnrqlwj",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_ixrt7gn",
+        "from": "nd_tw2jij4",
+        "to": "nd_wlfyroh",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_pef1lga",
+        "from": "nd_tw2jij4",
+        "to": "nd_27u9go6",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_h5evl53",
+        "from": "nd_m0nefw1",
+        "to": "nd_excszx4",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_lyxiart",
+        "from": "nd_n4k10ln",
+        "to": "nd_ebfqpx5",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      },
+      {
+        "id": "ed_ibo4qph",
+        "from": "nd_yv4ytju",
+        "to": "nd_ebfqpx5",
+        "kind": "participation",
+        "min": "1",
+        "max": "1",
+        "role": ""
+      },
+      {
+        "id": "ed_2n0pw07",
+        "from": "nd_yv4ytju",
+        "to": "nd_zyu9bcx",
+        "kind": "participation",
+        "min": "1",
+        "max": "1",
+        "role": ""
+      },
+      {
+        "id": "ed_veeyx8j",
+        "from": "nd_aac342m",
+        "to": "nd_zyu9bcx",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      },
+      {
+        "id": "ed_8qjljyq",
+        "from": "nd_tw2jij4",
+        "to": "nd_tp9z76i",
+        "kind": "participation",
+        "min": "1",
+        "max": "1",
+        "role": ""
+      },
+      {
+        "id": "ed_dvanujp",
+        "from": "nd_yv4ytju",
+        "to": "nd_tp9z76i",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      },
+      {
+        "id": "ed_k1pw10o",
+        "from": "nd_yv4ytju",
+        "to": "nd_ylxuxyp",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      },
+      {
+        "id": "ed_47r23ln",
+        "from": "nd_m0nefw1",
+        "to": "nd_ylxuxyp",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      }
+    ],
+    "nextIds": {
+      "entity": 6,
+      "relationship": 5,
+      "attribute": 20,
+      "generalization": 1,
+      "note": 1
+    },
+    "attrAnchorV": 2
+  },
+  "logical": {
+    "projectName": "Novo Modelo Conceitual",
+    "nodes": [
+      {
+        "id": "nd_c8o1y47",
+        "type": "table",
+        "name": "Usuario",
+        "x": 201.5,
+        "y": 166.5,
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "INT",
+            "dataSize": "",
+            "pk": true,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "nome",
+            "dataType": "NVARCHAR",
+            "dataSize": "100",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "email",
+            "dataType": "NVARCHAR",
+            "dataSize": "254",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "senha_hash",
+            "dataType": "NVARCHAR",
+            "dataSize": "255",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          }
+        ],
+        "_dims": {
+          "w": 196,
+          "h": 114,
+          "cols": [
+            {
+              "name": "id",
+              "dataType": "INT",
+              "dataSize": "",
+              "pk": true,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "nome",
+              "dataType": "NVARCHAR",
+              "dataSize": "100",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "email",
+              "dataType": "NVARCHAR",
+              "dataSize": "254",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "senha_hash",
+              "dataType": "NVARCHAR",
+              "dataSize": "255",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "nd_rp0ul1a",
+        "type": "table",
+        "name": "Categoria",
+        "x": 936,
+        "y": 182,
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "INT",
+            "dataSize": "",
+            "pk": true,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "nome",
+            "dataType": "NVARCHAR",
+            "dataSize": "80",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          }
+        ],
+        "_dims": {
+          "w": 150,
+          "h": 76,
+          "cols": [
+            {
+              "name": "id",
+              "dataType": "INT",
+              "dataSize": "",
+              "pk": true,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "nome",
+              "dataType": "NVARCHAR",
+              "dataSize": "80",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "nd_uztheeb",
+        "type": "table",
+        "name": "Meta",
+        "x": 607.6200000000001,
+        "y": 535.7,
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "INT",
+            "dataSize": "",
+            "pk": true,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "titulo",
+            "dataType": "NVARCHAR",
+            "dataSize": "120",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "prazo",
+            "dataType": "DATE",
+            "dataSize": "",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "prioridade",
+            "dataType": "TINYINT",
+            "dataSize": "",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "progresso",
+            "dataType": "DECIMAL",
+            "dataSize": "5",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": "2"
+          },
+          {
+            "name": "usuario_id",
+            "dataType": "INT",
+            "dataSize": "",
+            "dataDecimals": "",
+            "pk": false,
+            "fk": true,
+            "fkTable": "nd_c8o1y47",
+            "fkColumn": "id",
+            "constraints": [],
+            "cardChild": {
+              "min": "0",
+              "max": "N"
+            },
+            "cardParent": {
+              "min": "1",
+              "max": "1"
+            },
+            "_follow": {
+              "kind": "same"
+            }
+          },
+          {
+            "name": "categoria_id",
+            "dataType": "INT",
+            "dataSize": "",
+            "dataDecimals": "",
+            "pk": false,
+            "fk": true,
+            "fkTable": "nd_rp0ul1a",
+            "fkColumn": "id",
+            "constraints": [],
+            "cardChild": {
+              "min": "0",
+              "max": "N"
+            },
+            "cardParent": {
+              "min": "1",
+              "max": "1"
+            },
+            "_follow": {
+              "kind": "same"
+            }
+          }
+        ],
+        "_dims": {
+          "w": 183,
+          "h": 171,
+          "cols": [
+            {
+              "name": "id",
+              "dataType": "INT",
+              "dataSize": "",
+              "pk": true,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "titulo",
+              "dataType": "NVARCHAR",
+              "dataSize": "120",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "prazo",
+              "dataType": "DATE",
+              "dataSize": "",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "prioridade",
+              "dataType": "TINYINT",
+              "dataSize": "",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "progresso",
+              "dataType": "DECIMAL",
+              "dataSize": "5",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": "2"
+            },
+            {
+              "name": "usuario_id",
+              "dataType": "INT",
+              "dataSize": "",
+              "dataDecimals": "",
+              "pk": false,
+              "fk": true,
+              "fkTable": "nd_c8o1y47",
+              "fkColumn": "id",
+              "constraints": [],
+              "cardChild": {
+                "min": "0",
+                "max": "N"
+              },
+              "cardParent": {
+                "min": "1",
+                "max": "1"
+              },
+              "_follow": {
+                "kind": "same"
+              }
+            },
+            {
+              "name": "categoria_id",
+              "dataType": "INT",
+              "dataSize": "",
+              "dataDecimals": "",
+              "pk": false,
+              "fk": true,
+              "fkTable": "nd_rp0ul1a",
+              "fkColumn": "id",
+              "constraints": [],
+              "cardChild": {
+                "min": "0",
+                "max": "N"
+              },
+              "cardParent": {
+                "min": "1",
+                "max": "1"
+              },
+              "_follow": {
+                "kind": "same"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "nd_ayqf004",
+        "type": "table",
+        "name": "Tarefa",
+        "x": 201.5,
+        "y": 904.9000000000002,
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "INT",
+            "dataSize": "",
+            "pk": true,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "titulo",
+            "dataType": "NVARCHAR",
+            "dataSize": "120",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "prazo",
+            "dataType": "DATE",
+            "dataSize": "",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "status",
+            "dataType": "VARCHAR",
+            "dataSize": "15",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": []
+          },
+          {
+            "name": "minutos",
+            "dataType": "INT",
+            "dataSize": "",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "criada_em",
+            "dataType": "DATETIME2",
+            "dataSize": "7",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "meta_id",
+            "dataType": "INT",
+            "dataSize": "",
+            "dataDecimals": "",
+            "pk": false,
+            "fk": true,
+            "fkTable": "nd_uztheeb",
+            "fkColumn": "id",
+            "constraints": [],
+            "cardChild": {
+              "min": "0",
+              "max": "N"
+            },
+            "cardParent": {
+              "min": "1",
+              "max": "1"
+            },
+            "_follow": {
+              "kind": "same"
+            }
+          }
+        ],
+        "_dims": {
+          "w": 183,
+          "h": 171,
+          "cols": [
+            {
+              "name": "id",
+              "dataType": "INT",
+              "dataSize": "",
+              "pk": true,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "titulo",
+              "dataType": "NVARCHAR",
+              "dataSize": "120",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "prazo",
+              "dataType": "DATE",
+              "dataSize": "",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "status",
+              "dataType": "VARCHAR",
+              "dataSize": "15",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": []
+            },
+            {
+              "name": "minutos",
+              "dataType": "INT",
+              "dataSize": "",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "criada_em",
+              "dataType": "DATETIME2",
+              "dataSize": "7",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "meta_id",
+              "dataType": "INT",
+              "dataSize": "",
+              "dataDecimals": "",
+              "pk": false,
+              "fk": true,
+              "fkTable": "nd_uztheeb",
+              "fkColumn": "id",
+              "constraints": [],
+              "cardChild": {
+                "min": "0",
+                "max": "N"
+              },
+              "cardParent": {
+                "min": "1",
+                "max": "1"
+              },
+              "_follow": {
+                "kind": "same"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "nd_kct3kxi",
+        "type": "table",
+        "name": "Tecnologia",
+        "x": 1050.6600000000003,
+        "y": 904.9000000000002,
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "INT",
+            "dataSize": "",
+            "pk": true,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          },
+          {
+            "name": "nome",
+            "dataType": "NVARCHAR",
+            "dataSize": "80",
+            "pk": false,
+            "fk": false,
+            "fkTable": null,
+            "fkColumn": null,
+            "constraints": [],
+            "dataDecimals": ""
+          }
+        ],
+        "_dims": {
+          "w": 150,
+          "h": 76,
+          "cols": [
+            {
+              "name": "id",
+              "dataType": "INT",
+              "dataSize": "",
+              "pk": true,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            },
+            {
+              "name": "nome",
+              "dataType": "NVARCHAR",
+              "dataSize": "80",
+              "pk": false,
+              "fk": false,
+              "fkTable": null,
+              "fkColumn": null,
+              "constraints": [],
+              "dataDecimals": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "nd_8d0t4jq",
+        "type": "table",
+        "name": "MetaTecnologia",
+        "x": 902.9800000000001,
+        "y": 720.3000000000002,
+        "columns": [
+          {
+            "name": "meta_id",
+            "dataType": "INT",
+            "dataSize": "",
+            "pk": true,
+            "fk": true,
+            "fkTable": "nd_uztheeb",
+            "fkColumn": "usuario_id",
+            "cardChild": {
+              "min": "0",
+              "max": "N"
+            },
+            "cardParent": {
+              "min": "1",
+              "max": "1"
+            },
+            "constraints": [],
+            "_follow": {
+              "kind": "auto",
+              "suffix": ""
+            },
+            "dataDecimals": ""
+          },
+          {
+            "name": "tecnologia_id",
+            "dataType": "INT",
+            "dataSize": "",
+            "pk": true,
+            "fk": true,
+            "fkTable": "nd_kct3kxi",
+            "fkColumn": "id",
+            "cardChild": {
+              "min": "0",
+              "max": "N"
+            },
+            "cardParent": {
+              "min": "1",
+              "max": "1"
+            },
+            "constraints": [],
+            "_follow": {
+              "kind": "auto",
+              "suffix": ""
+            },
+            "dataDecimals": ""
+          }
+        ],
+        "_dims": {
+          "w": 216,
+          "h": 76,
+          "cols": [
+            {
+              "name": "meta_id",
+              "dataType": "INT",
+              "dataSize": "",
+              "pk": true,
+              "fk": true,
+              "fkTable": "nd_uztheeb",
+              "fkColumn": "usuario_id",
+              "cardChild": {
+                "min": "0",
+                "max": "N"
+              },
+              "cardParent": {
+                "min": "1",
+                "max": "1"
+              },
+              "constraints": [],
+              "_follow": {
+                "kind": "auto",
+                "suffix": ""
+              },
+              "dataDecimals": ""
+            },
+            {
+              "name": "tecnologia_id",
+              "dataType": "INT",
+              "dataSize": "",
+              "pk": true,
+              "fk": true,
+              "fkTable": "nd_kct3kxi",
+              "fkColumn": "id",
+              "cardChild": {
+                "min": "0",
+                "max": "N"
+              },
+              "cardParent": {
+                "min": "1",
+                "max": "1"
+              },
+              "constraints": [],
+              "_follow": {
+                "kind": "auto",
+                "suffix": ""
+              },
+              "dataDecimals": ""
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "fk_nd_uztheeb_nd_c8o1y47",
+        "from": "nd_uztheeb",
+        "to": "nd_c8o1y47",
+        "kind": "fk",
+        "role": "usuario_id",
+        "cardChild": {
+          "min": "0",
+          "max": "N"
+        },
+        "cardParent": {
+          "min": "1",
+          "max": "1"
+        }
+      },
+      {
+        "id": "fk_nd_uztheeb_nd_rp0ul1a",
+        "from": "nd_uztheeb",
+        "to": "nd_rp0ul1a",
+        "kind": "fk",
+        "role": "categoria_id",
+        "cardChild": {
+          "min": "0",
+          "max": "N"
+        },
+        "cardParent": {
+          "min": "1",
+          "max": "1"
+        }
+      },
+      {
+        "id": "fk_nd_ayqf004_nd_uztheeb",
+        "from": "nd_ayqf004",
+        "to": "nd_uztheeb",
+        "kind": "fk",
+        "role": "meta_id",
+        "cardChild": {
+          "min": "0",
+          "max": "N"
+        },
+        "cardParent": {
+          "min": "1",
+          "max": "1"
+        }
+      },
+      {
+        "id": "fk_nd_8d0t4jq_nd_uztheeb",
+        "from": "nd_8d0t4jq",
+        "to": "nd_uztheeb",
+        "kind": "fk",
+        "role": "meta_id",
+        "cardChild": {
+          "min": "0",
+          "max": "N"
+        },
+        "cardParent": {
+          "min": "1",
+          "max": "1"
+        }
+      },
+      {
+        "id": "fk_nd_8d0t4jq_nd_kct3kxi",
+        "from": "nd_8d0t4jq",
+        "to": "nd_kct3kxi",
+        "kind": "fk",
+        "role": "tecnologia_id",
+        "cardChild": {
+          "min": "0",
+          "max": "N"
+        },
+        "cardParent": {
+          "min": "1",
+          "max": "1"
+        }
+      }
+    ],
+    "nextIds": {
+      "table": 1,
+      "note": 1
+    }
+  },
+  "physicalSql": "CREATE TABLE Usuario (\n  id INT,\n  nome NVARCHAR(100),\n  email NVARCHAR(254),\n  senha_hash NVARCHAR(255),\n  PRIMARY KEY (id)\n);\n\nCREATE TABLE Categoria (\n  id INT,\n  nome NVARCHAR(80),\n  PRIMARY KEY (id)\n);\n\nCREATE TABLE Tecnologia (\n  id INT,\n  nome NVARCHAR(80),\n  PRIMARY KEY (id)\n);\n\nCREATE TABLE Meta (\n  id INT,\n  titulo NVARCHAR(120),\n  prazo DATE,\n  prioridade TINYINT,\n  progresso DECIMAL(5,2),\n  usuario_id INT,\n  categoria_id INT,\n  PRIMARY KEY (id),\n  FOREIGN KEY (usuario_id) REFERENCES Usuario (id),\n  FOREIGN KEY (categoria_id) REFERENCES Categoria (id)\n);\n\nCREATE TABLE Tarefa (\n  id INT,\n  titulo NVARCHAR(120),\n  prazo DATE,\n  status VARCHAR(15),\n  minutos INT,\n  criada_em DATETIME2(7),\n  meta_id INT,\n  PRIMARY KEY (id),\n  FOREIGN KEY (meta_id) REFERENCES Meta (id)\n);\n\nCREATE TABLE MetaTecnologia (\n  meta_id INT,\n  tecnologia_id INT,\n  PRIMARY KEY (meta_id, tecnologia_id),\n  FOREIGN KEY (meta_id) REFERENCES Meta (usuario_id),\n  FOREIGN KEY (tecnologia_id) REFERENCES Tecnologia (id)\n);",
+  "dictionary": null
+}

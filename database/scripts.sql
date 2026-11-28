@@ -51,7 +51,7 @@ AFTER INSERT, UPDATE, DELETE AS
 BEGIN
  SET NOCOUNT ON;
  UPDATE m SET progresso=dbo.fn_progresso(m.id)
- FROM dbo.Meta m JOIN (SELECT meta_id FROM inserted UNION SELECT meta_id FROM deleted) a ON a.meta_id=m.id;
+ FROM dbo.Meta AS m JOIN (SELECT meta_id FROM inserted UNION SELECT meta_id FROM deleted) AS a ON a.meta_id=m.id;
 END;
 GO
 CREATE OR ALTER PROCEDURE dbo.sp_relatorio @usuario_id INT AS
@@ -59,7 +59,7 @@ BEGIN
  SET NOCOUNT ON;
  SELECT m.id, m.titulo, m.progresso, COUNT(t.id) AS tarefas,
  COALESCE(SUM(t.minutos),0) AS minutos
- FROM dbo.Meta m LEFT JOIN dbo.Tarefa t ON t.meta_id=m.id
+ FROM dbo.Meta AS m LEFT JOIN dbo.Tarefa AS t ON t.meta_id=m.id
  WHERE m.usuario_id=@usuario_id GROUP BY m.id,m.titulo,m.progresso;
 END;
 GO
@@ -77,8 +77,8 @@ INSERT dbo.Tarefa(meta_id,titulo,prazo,status,minutos) VALUES
 (1,N'Criar entidades','2027-01-10','CONCLUIDA',60),(1,N'Criar endpoints','2027-01-20','PENDENTE',0),(2,N'Praticar joins','2027-02-01','EM_ANDAMENTO',30),(3,N'Estudar classes','2027-02-10','CONCLUIDA',45);
 GO
 -- Consultas simples e complexas
-SELECT u.nome,m.titulo,t.titulo AS tarefa,t.status FROM dbo.Usuario u JOIN dbo.Meta m ON m.usuario_id=u.id JOIN dbo.Tarefa t ON t.meta_id=m.id;
-SELECT u.nome,COUNT(t.id) AS quantidade,COALESCE(SUM(t.minutos),0) AS total_minutos,AVG(CAST(t.minutos AS DECIMAL(10,2))) AS media,MAX(t.minutos) AS maior,MIN(t.minutos) AS menor FROM dbo.Usuario u LEFT JOIN dbo.Meta m ON m.usuario_id=u.id LEFT JOIN dbo.Tarefa t ON t.meta_id=m.id GROUP BY u.id,u.nome;
+SELECT u.nome,m.titulo,t.titulo AS tarefa,t.status FROM dbo.Usuario AS u JOIN dbo.Meta AS m ON m.usuario_id=u.id JOIN dbo.Tarefa AS t ON t.meta_id=m.id;
+SELECT u.nome,COUNT(t.id) AS quantidade,COALESCE(SUM(t.minutos),0) AS total_minutos,AVG(CAST(t.minutos AS DECIMAL(10,2))) AS media,MAX(t.minutos) AS maior,MIN(t.minutos) AS menor FROM dbo.Usuario AS u LEFT JOIN dbo.Meta AS m ON m.usuario_id=u.id LEFT JOIN dbo.Tarefa AS t ON t.meta_id=m.id GROUP BY u.id,u.nome;
 SELECT AVG(progresso) AS media_progresso FROM dbo.Meta;
 SELECT * FROM dbo.Tarefa WHERE prazo < CAST(GETDATE() AS DATE) AND status <> 'CONCLUIDA';
 SELECT dbo.fn_progresso(1) AS progresso_esperado_50;

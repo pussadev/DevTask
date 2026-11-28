@@ -64,3 +64,32 @@ Data: 25/11/2026.
 Os registros iniciais são fictícios e destinados à validação do banco de dados. Os hashes de senha são marcadores de teste e não permitem autenticação real.
 
 O desempenho do índice ainda não foi avaliado por benchmark.
+
+## Documentação e modelagem
+
+Os modelos do banco de dados foram desenvolvidos utilizando a ferramenta DER Fácil, disponibilizada pelo professor da disciplina.
+
+- [Modelo conceitual](modelo-conceitual.pdf)
+- [Modelo lógico](modelo-logico.pdf)
+- [Dicionário de dados](dicionario-de-dados.csv)
+- [Modelo físico e implementação SQL](scripts.sql)
+
+Os arquivos JSON preservam os modelos editáveis, enquanto os arquivos JPG e PDF permitem sua visualização.
+
+## Integridade referencial
+
+| Chave estrangeira | Referência | Exclusão em cascata |
+|---|---|---|
+| Meta.usuario_id | Usuario.id | Não |
+| Meta.categoria_id | Categoria.id | Não |
+| Tarefa.meta_id | Meta.id | Sim |
+| MetaTecnologia.meta_id | Meta.id | Sim |
+| MetaTecnologia.tecnologia_id | Tecnologia.id | Não |
+
+## Observações sobre a modelagem
+
+O script scripts.sql constitui a referência oficial da implementação física do banco de dados.
+
+O SQL gerado pelo DER Fácil não apresentou todas as restrições configuradas no modelo lógico. As restrições de exclusão em cascata e as automações estão implementadas no script oficial.
+
+As referências inversas apresentadas no dicionário exportado devem ser interpretadas conforme a tabela de integridade referencial acima.
