@@ -1,0 +1,57 @@
+﻿"Tabela";"Nome da Coluna";"Tipo de Dado";"Restrições";"Descrição";"Tabela Relacionada"
+"Usuario";"id";"INT";"PK
+IDENTITY (1000, 10)";"Identificador único do usuário.";"Meta(id)"
+"";"nome";"NVARCHAR(100)";"NOT NULL";"Nome do usuário.";""
+"";"email";"NVARCHAR(254)";"NOT NULL
+UNIQUE";"E-mail utilizado para identificação e autenticação.";""
+"";"senha_hash";"NVARCHAR(255)";"NOT NULL";"Hash da senha do usuário.";""
+
+"Tabela";"Nome da Coluna";"Tipo de Dado";"Restrições";"Descrição";"Tabela Relacionada"
+"Categoria";"id";"INT";"PK
+IDENTITY (1, 1)";"Identificador único da categoria.";"Meta(id)"
+"";"nome";"NVARCHAR(80)";"NOT NULL
+UNIQUE";"Nome da categoria de estudo.";""
+
+"Tabela";"Nome da Coluna";"Tipo de Dado";"Restrições";"Descrição";"Tabela Relacionada"
+"Meta";"id";"INT";"PK
+IDENTITY (1, 1)";"Identificador único da meta.";"Tarefa(id)
+MetaTecnologia(meta_id, tecnologia_id)"
+"";"titulo";"NVARCHAR(120)";"NOT NULL";"Título do objetivo de estudo.";""
+"";"prazo";"DATE";"NOT NULL";"Data limite para conclusão da meta.";""
+"";"prioridade";"TINYINT";"NOT NULL
+CHECK(prioridade BETWEEN 1 AND 3)";"Nível de prioridade da meta, de 1 a 3.";""
+"";"progresso";"DECIMAL(5,2)";"NOT NULL
+DEFAULT 0
+CHECK(progresso BETWEEN 0 AND 100)";"Percentual de tarefas concluídas da meta.";""
+"";"usuario_id";"INT";"FK
+NOT NULL";"Identificador do usuário responsável pela meta.";"Usuario(id)"
+"";"categoria_id";"INT";"FK
+NOT NULL";"Identificador da categoria da meta.";"Categoria(id)"
+
+"Tabela";"Nome da Coluna";"Tipo de Dado";"Restrições";"Descrição";"Tabela Relacionada"
+"Tarefa";"id";"INT";"PK
+IDENTITY (1, 1)";"Identificador único da tarefa.";""
+"";"titulo";"NVARCHAR(120)";"NOT NULL";"Título da atividade de estudo.";""
+"";"prazo";"DATE";"NOT NULL";"Data limite para conclusão da tarefa.";""
+"";"status";"VARCHAR(15)";"NOT NULL
+DEFAULT 'PENDENTE'
+CHECK(status IN ('PENDENTE','EM_ANDAMENTO','CONCLUIDA'))";"Situação atual da tarefa.";""
+"";"minutos";"INT";"NOT NULL
+DEFAULT 0
+CHECK(minutos >= 0)";"Tempo de estudo registrado em minutos.";""
+"";"criada_em";"DATETIME2(7)";"NOT NULL
+DEFAULT SYSDATETIME()";"Data e horário de criação da tarefa.";""
+"";"meta_id";"INT";"FK
+NOT NULL";"Identificador da meta à qual a tarefa pertence.";"Meta(id)"
+
+"Tabela";"Nome da Coluna";"Tipo de Dado";"Restrições";"Descrição";"Tabela Relacionada"
+"Tecnologia";"id";"INT";"PK
+IDENTITY (1, 1)";"Identificador único da tecnologia.";"MetaTecnologia(meta_id, tecnologia_id)"
+"";"nome";"NVARCHAR(80)";"NOT NULL
+UNIQUE";"Nome da tecnologia estudada.";""
+
+"Tabela";"Nome da Coluna";"Tipo de Dado";"Restrições";"Descrição";"Tabela Relacionada"
+"MetaTecnologia";"meta_id";"INT";"PK
+FK";"Identificador da meta associada.";"Meta(id)"
+"";"tecnologia_id";"INT";"PK
+FK";"Identificador da tecnologia associada.";"Tecnologia(id)"

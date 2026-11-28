@@ -1,0 +1,905 @@
+{
+  "projectName": "Novo Modelo Conceitual",
+  "mode": "conceptual",
+  "conceptual": {
+    "projectName": "Novo Modelo Conceitual",
+    "nodes": [
+      {
+        "id": "nd_n4k10ln",
+        "type": "entity",
+        "name": "Usuario",
+        "x": 0,
+        "y": 416,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_zi5dvbt",
+          "nd_gjkmywh",
+          "nd_4yw7mxl",
+          "nd_e4ei26g"
+        ]
+      },
+      {
+        "id": "nd_aac342m",
+        "type": "entity",
+        "name": "Categoria",
+        "x": 598,
+        "y": 416,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_3ko5gom",
+          "nd_oe16kz4"
+        ]
+      },
+      {
+        "id": "nd_yv4ytju",
+        "type": "entity",
+        "name": "Meta",
+        "x": 286,
+        "y": 676,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_k3ogpbt",
+          "nd_2ocid99",
+          "nd_1jjcjer",
+          "nd_eavigsp",
+          "nd_dvtcn7q"
+        ]
+      },
+      {
+        "id": "nd_tw2jij4",
+        "type": "entity",
+        "name": "Tarefa",
+        "x": 0,
+        "y": 936,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_vnrqlwj",
+          "nd_lc52t7k",
+          "nd_1cd6ket",
+          "nd_4opc1zw",
+          "nd_wlfyroh",
+          "nd_27u9go6"
+        ]
+      },
+      {
+        "id": "nd_m0nefw1",
+        "type": "entity",
+        "name": "Tecnologia",
+        "x": 598,
+        "y": 936,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 120,
+          "h": 52
+        },
+        "attrAlignMode": "top",
+        "attrOrderIds": [
+          "nd_w1tra1k",
+          "nd_excszx4"
+        ]
+      },
+      {
+        "id": "nd_zi5dvbt",
+        "type": "attribute",
+        "name": "id",
+        "x": 78,
+        "y": 494,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_3ko5gom",
+        "type": "attribute",
+        "name": "id",
+        "x": 520,
+        "y": 468,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_k3ogpbt",
+        "type": "attribute",
+        "name": "id",
+        "x": 78,
+        "y": 650,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_1cd6ket",
+        "type": "attribute",
+        "name": "id",
+        "x": 104,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_w1tra1k",
+        "type": "attribute",
+        "name": "id",
+        "x": 676,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": true,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 21,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_gjkmywh",
+        "type": "attribute",
+        "name": "nome",
+        "x": 0,
+        "y": 494,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_4yw7mxl",
+        "type": "attribute",
+        "name": "email",
+        "x": -78,
+        "y": 494,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_e4ei26g",
+        "type": "attribute",
+        "name": "senha_hash",
+        "x": -182,
+        "y": 494,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 80,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_2ocid99",
+        "type": "attribute",
+        "name": "titulo",
+        "x": 78,
+        "y": 702,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 42,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_1jjcjer",
+        "type": "attribute",
+        "name": "prazo",
+        "x": 442,
+        "y": 650,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_eavigsp",
+        "type": "attribute",
+        "name": "prioridade",
+        "x": 442,
+        "y": 676,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 70,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_dvtcn7q",
+        "type": "attribute",
+        "name": "progresso",
+        "x": 442,
+        "y": 728,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 70,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_oe16kz4",
+        "type": "attribute",
+        "name": "nome",
+        "x": 676,
+        "y": 468,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_lc52t7k",
+        "type": "attribute",
+        "name": "titulo",
+        "x": -26,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 42,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_4opc1zw",
+        "type": "attribute",
+        "name": "prazo",
+        "x": -104,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_vnrqlwj",
+        "type": "attribute",
+        "name": "status",
+        "x": 26,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 47,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_wlfyroh",
+        "type": "attribute",
+        "name": "minutos",
+        "x": -182,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 57,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_27u9go6",
+        "type": "attribute",
+        "name": "criada_em",
+        "x": -260,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 71,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_excszx4",
+        "type": "attribute",
+        "name": "nome",
+        "x": 520,
+        "y": 1014,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "lineAxis": "v",
+        "_dims": {
+          "w": 43,
+          "h": 22
+        }
+      },
+      {
+        "id": "nd_ebfqpx5",
+        "type": "relationship",
+        "name": "Possui",
+        "x": 104,
+        "y": 572,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 118,
+          "h": 74
+        }
+      },
+      {
+        "id": "nd_zyu9bcx",
+        "type": "relationship",
+        "name": "Classifica",
+        "x": 494,
+        "y": 572,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 118,
+          "h": 74
+        }
+      },
+      {
+        "id": "nd_tp9z76i",
+        "type": "relationship",
+        "name": "Contem",
+        "x": 104,
+        "y": 806,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 118,
+          "h": 74
+        }
+      },
+      {
+        "id": "nd_ylxuxyp",
+        "type": "relationship",
+        "name": "Utiliza",
+        "x": 494,
+        "y": 806,
+        "weak": false,
+        "identifying": false,
+        "attrKind": "simple",
+        "isKey": false,
+        "coverage": "partial",
+        "overlap": "disjoint",
+        "noteW": null,
+        "noteH": null,
+        "align": "left",
+        "runs": [
+          []
+        ],
+        "_dims": {
+          "w": 118,
+          "h": 74
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "ed_1eqft55",
+        "from": "nd_n4k10ln",
+        "to": "nd_zi5dvbt",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_t3rh315",
+        "from": "nd_aac342m",
+        "to": "nd_3ko5gom",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_wwefjln",
+        "from": "nd_yv4ytju",
+        "to": "nd_k3ogpbt",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_30uo46j",
+        "from": "nd_tw2jij4",
+        "to": "nd_1cd6ket",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_ujzwku1",
+        "from": "nd_m0nefw1",
+        "to": "nd_w1tra1k",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_kydhlmx",
+        "from": "nd_n4k10ln",
+        "to": "nd_gjkmywh",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_qts6a91",
+        "from": "nd_n4k10ln",
+        "to": "nd_4yw7mxl",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_0erxj0e",
+        "from": "nd_n4k10ln",
+        "to": "nd_e4ei26g",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_h5my47v",
+        "from": "nd_yv4ytju",
+        "to": "nd_2ocid99",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_5dvg0hs",
+        "from": "nd_yv4ytju",
+        "to": "nd_1jjcjer",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_d4kujmk",
+        "from": "nd_yv4ytju",
+        "to": "nd_eavigsp",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_urw0tmy",
+        "from": "nd_yv4ytju",
+        "to": "nd_dvtcn7q",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_yentcgv",
+        "from": "nd_aac342m",
+        "to": "nd_oe16kz4",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_rvlksdi",
+        "from": "nd_tw2jij4",
+        "to": "nd_lc52t7k",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_cjh1cc7",
+        "from": "nd_tw2jij4",
+        "to": "nd_4opc1zw",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_gqh13ih",
+        "from": "nd_tw2jij4",
+        "to": "nd_vnrqlwj",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_ixrt7gn",
+        "from": "nd_tw2jij4",
+        "to": "nd_wlfyroh",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_pef1lga",
+        "from": "nd_tw2jij4",
+        "to": "nd_27u9go6",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_h5evl53",
+        "from": "nd_m0nefw1",
+        "to": "nd_excszx4",
+        "kind": "plain"
+      },
+      {
+        "id": "ed_lyxiart",
+        "from": "nd_n4k10ln",
+        "to": "nd_ebfqpx5",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      },
+      {
+        "id": "ed_ibo4qph",
+        "from": "nd_yv4ytju",
+        "to": "nd_ebfqpx5",
+        "kind": "participation",
+        "min": "1",
+        "max": "1",
+        "role": ""
+      },
+      {
+        "id": "ed_2n0pw07",
+        "from": "nd_yv4ytju",
+        "to": "nd_zyu9bcx",
+        "kind": "participation",
+        "min": "1",
+        "max": "1",
+        "role": ""
+      },
+      {
+        "id": "ed_veeyx8j",
+        "from": "nd_aac342m",
+        "to": "nd_zyu9bcx",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      },
+      {
+        "id": "ed_8qjljyq",
+        "from": "nd_tw2jij4",
+        "to": "nd_tp9z76i",
+        "kind": "participation",
+        "min": "1",
+        "max": "1",
+        "role": ""
+      },
+      {
+        "id": "ed_dvanujp",
+        "from": "nd_yv4ytju",
+        "to": "nd_tp9z76i",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      },
+      {
+        "id": "ed_k1pw10o",
+        "from": "nd_yv4ytju",
+        "to": "nd_ylxuxyp",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      },
+      {
+        "id": "ed_47r23ln",
+        "from": "nd_m0nefw1",
+        "to": "nd_ylxuxyp",
+        "kind": "participation",
+        "min": "0",
+        "max": "N",
+        "role": ""
+      }
+    ],
+    "nextIds": {
+      "entity": 6,
+      "relationship": 5,
+      "attribute": 20,
+      "generalization": 1,
+      "note": 1
+    },
+    "attrAnchorV": 2
+  },
+  "logical": null,
+  "physicalSql": "",
+  "dictionary": null
+}
