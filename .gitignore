@@ -1,29 +1,108 @@
+
+# ==================================================
+# DevTask - Gitignore global
+# ==================================================
+
 # Java
-target/
 *.class
+target/
+*.jar
+*.war
+*.ear
+
+# Maven e Spring Boot
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle/
+build/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Frontend
+dist/
+.next/
+out/
+.nuxt/
+.output/
+.vite/
+*.tsbuildinfo
+
+# Testes e cobertura
+coverage/
+.nyc_output/
+surefire-reports/
+failsafe-reports/
 
 # IntelliJ IDEA
 .idea/
 *.iml
+*.iws
+*.ipr
 
 # VS Code
 .vscode/
 
-# Node.js
-node_modules/
-dist/
-coverage/
+# Eclipse e STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
 
-# Variáveis de ambiente e credenciais
+# NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# Variaveis de ambiente
 .env
 .env.*
 !.env.example
+
+# Configuracoes locais e credenciais
 application-local.properties
+application-local.yml
+application-local.yaml
+application-secrets.properties
+application-secrets.yml
+application-secrets.yaml
+secrets.properties
+secrets.yml
+secrets.yaml
+
+# Chaves e certificados
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Logs
+*.log
+logs/
+
+# Arquivos temporarios
+*.tmp
+*.temp
+*.bak
+*.swp
 
 # Sistema operacional
 .DS_Store
 Thumbs.db
+Desktop.ini
 
-# Logs
-*.log
-
+# ==================================================
+# Fim do arquivo
+# ==================================================
