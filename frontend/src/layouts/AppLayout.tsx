@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   Code2, LayoutDashboard, Target, ListTodo, ListOrdered,
-  Search, UserCircle, LogOut, Menu, X,
+  Search, UserCircle, LogOut, Menu, X, CircleHelp,
 } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -14,6 +14,7 @@ const navegacao = [
   { titulo: 'Fila de estudos', rota: '/fila', icone: ListOrdered },
   { titulo: 'Busca e ordenação', rota: '/busca', icone: Search },
   { titulo: 'Meu perfil', rota: '/perfil', icone: UserCircle },
+  { titulo: 'Ajuda', rota: '/ajuda', icone: CircleHelp },
 ]
 
 export function AppLayout() {

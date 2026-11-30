@@ -1,4 +1,3 @@
-
 import { lazy, Suspense } from 'react'
 
 import {
@@ -79,6 +78,12 @@ const PerfilPage = lazy(() =>
   ),
 )
 
+const AjudaPage = lazy(() =>
+  import('../pages/ajuda/AjudaPage').then(
+    (module) => ({ default: module.AjudaPage }),
+  ),
+)
+
 export function AppRoutes() {
   return (
     <Suspense
@@ -137,6 +142,8 @@ export function AppRoutes() {
               path="/perfil"
               element={<PerfilPage />}
             />
+
+            <Route path="/ajuda" element={<AjudaPage />} />
           </Route>
         </Route>
 
