@@ -1,0 +1,21 @@
+Data: 2026-11-30T18:34:14.4797693-03:00
+Metas antes: 4
+0.73s - HTTP 000
+1.76s - HTTP 000
+2.78s - HTTP 000
+3.86s - HTTP 000
+4.89s - HTTP 000
+5.92s - HTTP 000
+6.94s - HTTP 000
+7.98s - HTTP 000
+9.72s - HTTP 200
+API RECUPERADA
+Tempo de recuperacao observado: 9.72 segundos
+Metas depois: 4
+PERSISTENCIA DOS IDS: APROVADA
+
+===== ESTADO FINAL =====
+NAME                  IMAGE                                        COMMAND                  SERVICE     CREATED       STATUS                    PORTS
+devtask-backend-1     devtask-backend:local                        "java -jar app.jar"      backend     5 hours ago   Up 9 seconds              127.0.0.1:8081->8080/tcp
+devtask-db-init-1     mcr.microsoft.com/mssql/server:2025-latest   "/bin/bash -c 'set -ÔÇª"   db-init     5 hours ago   Exited (0) 5 hours ago
+devtask-sqlserver-1   mcr.microsoft.com/mssql/server:2025-latest   "/opt/mssql/bin/launÔÇª"   sqlserver   5 hours ago   Up 26 minutes (healthy)   1433/tcp
