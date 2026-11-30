@@ -1,4 +1,3 @@
-
 package com.devtask.exception;
 
 import com.devtask.dto.ErroResponseDTO;
@@ -8,10 +7,18 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
+
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -152,6 +159,96 @@ public class GlobalExceptionHandler {
                 HttpStatus.CONFLICT,
                 "Conflito de integridade",
                 "A operação viola uma restrição de integridade dos dados",
+                request,
+                Map.of()
+        );
+    }
+
+    @ExceptionHandler(DataAccessResourceFailureException.class)
+    public ResponseEntity<ErroResponseDTO> tratarBancoIndisponivel(
+            DataAccessResourceFailureException ex,
+            HttpServletRequest request
+    ) {
+
+        logger.error(
+                "Falha de acesso ao banco de dados. Metodo: {}. Tipo: {}",
+                request.getMethod(),
+                ex.getClass().getSimpleName()
+        );
+
+        return criarResposta(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "Serviço indisponível",
+                "O serviço está temporariamente indisponível. Tente novamente mais tarde.",
+                request,
+                Map.of()
+        );
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErroResponseDTO> tratarErroInesperado(
+            Exception ex,
+            HttpServletRequest request
+    ) {
+
+        // Preserva o tratamento de seguranca existente.
+        if (ex instanceof AccessDeniedException acessoNegado) {
+            throw acessoNegado;
+        }
+
+        if (ex instanceof AuthenticationException autenticacao) {
+            throw autenticacao;
+        }
+
+        // Preserva os codigos HTTP das excecoes nativas do Spring.
+        if (ex instanceof ErrorResponse erroSpring) {
+
+            HttpStatusCode status = erroSpring.getStatusCode();
+
+            HttpStatus statusConhecido =
+                    HttpStatus.resolve(status.value());
+
+            String titulo = statusConhecido != null
+                    ? statusConhecido.getReasonPhrase()
+                    : "Erro HTTP";
+
+            String mensagem = status.is5xxServerError()
+                    ? "Não foi possível processar a operação."
+                    : "A requisição não pôde ser processada.";
+
+            if (status.is5xxServerError()) {
+
+                logger.error(
+                        "Erro HTTP {}. Metodo: {}. Tipo: {}",
+                        status.value(),
+                        request.getMethod(),
+                        ex.getClass().getSimpleName()
+                );
+            }
+
+            return ResponseEntity
+                    .status(status)
+                    .headers(erroSpring.getHeaders())
+                    .body(new ErroResponseDTO(
+                            LocalDateTime.now(),
+                            status.value(),
+                            titulo,
+                            mensagem,
+                            request.getRequestURI(),
+                            Map.of()
+                    ));
+        }
+
+        logger.error(
+                "Erro interno inesperado. Metodo: {}. Tipo: {}",
+                request.getMethod(),
+                ex.getClass().getSimpleName()
+        );
+
+        return criarResposta(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Erro interno do servidor",
+                "Ocorreu um erro inesperado. Tente novamente mais tarde.",
                 request,
                 Map.of()
         );

@@ -1,4 +1,3 @@
-
 # DevTask — Documentação de Testes
 
 ## 1. Objetivo
@@ -92,22 +91,37 @@ Esses testes permitem verificar o comportamento real da API no ambiente local.
     ├── ControllerIntegrationTest.java
     ├── ExceptionIntegrationTest.java
     ├── JwtServiceTest.java
-    └── SecurityIntegrationTest.java
+    ├── SecurityIntegrationTest.java
+    ├── EstruturaDadosIntegrationTest.java
+    ├── GlobalExceptionHandlerTest.java
+    └── structures/
+        ├── queue/FilaTest.java
+        ├── search/BuscaLinearTest.java
+        ├── search/BuscaBinariaTest.java
+        ├── sort/BubbleSortTest.java
+        └── sort/MergeSortTest.java
 
 ## 5. Inventário dos testes automatizados
 
 | Classe | Quantidade | Tipo predominante |
 |---|---:|---|
+| BubbleSortTest | 16 | Unitário |
+| BuscaBinariaTest | 16 | Unitário |
+| BuscaLinearTest | 15 | Unitário |
+| ControllerIntegrationTest | 15 | Integração |
 | DevtaskApplicationTests | 1 | Integração |
+| DTOValidationTest | 13 | Validação isolada |
+| EstruturaDadosIntegrationTest | 18 | Integração |
+| ExceptionIntegrationTest | 10 | Integração |
+| FilaTest | 12 | Unitário |
+| GlobalExceptionHandlerTest | 10 | Unitário |
+| JwtServiceTest | 12 | Unitário |
+| MergeSortTest | 17 | Unitário |
 | ModelIntegrationTest | 6 | Integração |
 | RepositoryIntegrationTest | 6 | Integração |
-| DTOValidationTest | 13 | Validação isolada |
-| ServiceIntegrationTest | 11 | Integração |
-| ControllerIntegrationTest | 15 | Integração |
-| ExceptionIntegrationTest | 10 | Integração |
-| JwtServiceTest | 12 | Unitário |
 | SecurityIntegrationTest | 25 | Integração |
-| Total | 99 | Suíte completa |
+| ServiceIntegrationTest | 11 | Integração |
+| **Total** | **203** | Suíte completa |
 
 ## 6. Teste de inicialização
 
@@ -365,7 +379,7 @@ Exemplo ilustrativo:
 }
 ```
 
-Erros internos inesperados e rejeições de CORS podem apresentar formatos diferentes.
+O tratamento global padroniza erros 500 e falhas de acesso a recursos de dados 503 no fluxo MVC. Rejeições CORS e falhas fora desse fluxo podem apresentar formatos diferentes.
 
 ## 13. Testes unitários de JWT
 
@@ -609,24 +623,24 @@ Os relatórios são gerados localmente e não devem ser versionados junto ao có
 
 ## 20. Resultado consolidado
 
-Data da validação informada: 28/11/2026.
+Data da validação informada: 30/11/2026.
 
 | Indicador | Resultado informado |
 |---|---:|
-| Classes de testes | 9 |
-| Testes executados | 99 |
-| Testes aprovados | 99 |
+| Classes de testes | 16 |
+| Testes executados | 203 |
+| Testes aprovados | 203 |
 | Falhas | 0 |
 | Erros | 0 |
 | Testes ignorados | 0 |
 | Taxa de aprovação | 100% |
-| Resultado do build | BUILD SUCCESS |
+| Resultado da auditoria XML | REGRESSAO GERAL APROVADA |
 
 ### Resumo informado da execução
 
-    Tests run: 99, Failures: 0, Errors: 0, Skipped: 0
+    Tests run: 203, Failures: 0, Errors: 0, Skipped: 0
 
-    BUILD SUCCESS
+    REGRESSAO GERAL APROVADA
 
 Os resultados foram confirmados pelo responsável pelo desenvolvimento após a execução da suíte.
 
@@ -640,7 +654,7 @@ Os relatórios originais do Maven Surefire constituem a evidência técnica deta
 
 Resultado informado:
 
-    (99 / 99) x 100 = 100%
+    (203 / 203) x 100 = 100%
 
 ### Taxa de falhas
 
@@ -648,7 +662,7 @@ Resultado informado:
 
 Resultado informado:
 
-    (0 / 99) x 100 = 0%
+    (0 / 203) x 100 = 0%
 
 ### Cobertura de código
 
@@ -669,9 +683,12 @@ A aprovação de 100% dos testes não significa que 100% das linhas, métodos ou
 | Exception | 10 |
 | JWT | 12 |
 | Security | 25 |
-| Total | 99 |
+| Algoritmos e estruturas | 76 |
+| Integração das estruturas | 18 |
+| Tratamento global de exceções | 10 |
+| Total | 203 |
 
-Os testes específicos de JWT e Security representam 37 dos 99 testes, aproximadamente 37,4% da suíte.
+Os testes específicos de JWT e Security representam 37 dos 203 testes, aproximadamente 18,2% da suíte.
 
 ## 22. Isolamento e integridade dos testes
 
@@ -764,13 +781,23 @@ Para considerar a suíte de testes aprovada:
 
 A estratégia de testes do DevTask contempla as principais camadas do backend, incluindo persistência, regras de negócio, validação de dados, endpoints, autenticação e autorização.
 
-Conforme o resultado informado da validação realizada em 28/11/2026, os 99 testes automatizados foram aprovados, sem falhas, erros ou testes ignorados.
+Conforme o resultado informado da validação realizada em 30/11/2026, os 203 testes automatizados foram aprovados, sem falhas, erros ou testes ignorados.
 
 O backend está apto a avançar para a integração com o frontend dentro do escopo acadêmico estabelecido.
 
 Novas funcionalidades deverão ser acompanhadas de novos testes e da reexecução da suíte existente.
 
-## 27. Informações acadêmicas
+## 27. Validações adicionadas na sprint final
+
+- 76 testes unitários dos cinco algoritmos e estruturas.
+- 18 testes de integração de fila, busca, ordenação, progresso, autenticação e CORS PATCH.
+- 10 testes diretos do GlobalExceptionHandler, incluindo 500, 503, preservação de status HTTP e ausência de detalhes sensíveis. Não simulam uma indisponibilidade real do SQL Server.
+- Docker: inicialização automática, cadastro, login, criação de meta e tarefa, conclusão e persistência após recriação dos containers, conforme execução informada.
+- Swagger: 31 operações identificadas, esquema Bearer JWT, 401 sem token e consultas autenticadas aprovadas. A fila vazia retornou `[]`.
+
+A regressão de 30/11/2026 foi executada com o SQL Server local; os testes manuais Docker são evidências complementares e não integram a contagem de 203.
+
+## 28. Informações acadêmicas
 
 - Projeto: DevTask.
 - Curso: Análise e Desenvolvimento de Sistemas.

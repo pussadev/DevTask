@@ -1,4 +1,3 @@
-
 # DevTask — Documentação da API REST
 
 ## 1. Informações gerais
@@ -14,6 +13,8 @@ A API REST do DevTask disponibiliza recursos para autenticação, gerenciamento 
 ### URL base
 
     http://localhost:8080/api
+
+No Docker, a URL base é `http://localhost:8081/api`. O Swagger UI está em `/swagger-ui.html` e o JSON OpenAPI em `/v3/api-docs` (GET públicos).
 
 Os exemplos de requisições e respostas apresentados neste documento são ilustrativos.
 
@@ -95,6 +96,18 @@ A versão atual não possui refresh token nem endpoint de revogação de tokens.
 | PUT | /api/tarefas/{id} | Obrigatória |
 | DELETE | /api/tarefas/{id} | Obrigatória |
 
+### Estruturas de dados
+
+| Método | Endpoint | Autenticação |
+|---|---|---|
+| GET | /api/metas/ordenadas | Obrigatória |
+| GET | /api/tarefas/ordenadas | Obrigatória |
+| GET | /api/tarefas/busca?titulo=texto | Obrigatória |
+| GET | /api/tarefas/busca-binaria/{id} | Obrigatória |
+| GET | /api/tarefas/fila | Obrigatória |
+| GET | /api/tarefas/fila/proxima | Obrigatória |
+| PATCH | /api/tarefas/fila/concluir | Obrigatória |
+
 ### Quantidade de endpoints
 
 | Recurso | Quantidade |
@@ -105,9 +118,10 @@ A versão atual não possui refresh token nem endpoint de revogação de tokens.
 | Tecnologias | 5 |
 | Metas | 5 |
 | Tarefas | 6 |
-| Total | 24 |
+| Estruturas de dados | 7 |
+| Total | 31 |
 
-Existem 18 endpoints disponíveis conforme as regras de autenticação e seis operações de escrita dos catálogos bloqueadas pela política de segurança.
+Existem 25 operações disponíveis (2 públicas e 23 autenticadas) e seis operações de escrita dos catálogos bloqueadas. O Swagger documenta todas as 31; a indicação JWT não concede acesso às operações bloqueadas.
 
 ## 4. Usuários
 
@@ -697,6 +711,33 @@ Após a exclusão, o progresso da meta é recalculado automaticamente.
 - Não é possível transferir uma tarefa para outra meta pelo endpoint de atualização.
 - Usuários não podem consultar, modificar ou excluir tarefas de terceiros.
 
+### 9.9. Consultas estruturadas e processamento FIFO
+
+Todas as operações abaixo exigem JWT e utilizam exclusivamente os dados do usuário autenticado. Os objetos retornados seguem os DTOs de meta e tarefa já apresentados.
+
+| Método e caminho | Comportamento | Resposta de sucesso |
+|---|---|---|
+| GET /api/metas/ordenadas | Merge Sort por prioridade decrescente, prazo e ID | 200, lista de metas |
+| GET /api/tarefas/ordenadas | Bubble Sort por prazo e ID | 200, lista de tarefas |
+| GET /api/tarefas/busca?titulo=jwt | Busca linear por trecho do título, sem distinguir maiúsculas e minúsculas | 200, lista de tarefas |
+| GET /api/tarefas/busca-binaria/20 | Ordenação por ID com Merge Sort e busca binária | 200, objeto da tarefa |
+| GET /api/tarefas/fila | Fila FIFO por criação e ID, excluindo concluídas | 200, lista de tarefas |
+| GET /api/tarefas/fila/proxima | Consulta o primeiro elemento sem alterar seu status | 200, objeto da tarefa |
+| PATCH /api/tarefas/fila/concluir | Conclui a primeira tarefa, sem corpo de requisição | 200, objeto atualizado |
+
+- Listas sem resultados retornam `[]`.
+- Busca por título em branco ou ausente e ID inválido: 400.
+- Busca binária sem resultado, consulta ou conclusão de fila vazia: 404.
+- Token ausente ou inválido: 401.
+- A conclusão preserva título, prazo e minutos, altera o status para `CONCLUIDA` e aciona o recálculo de progresso da meta.
+- A fila é reconstruída por requisição a partir das tarefas persistidas. Não há garantia de consumo exclusivo sob concorrência; PATCH não deve ser repetido automaticamente após falha de comunicação.
+
+Exemplo de conclusão (PowerShell, ambiente Docker, token válido já obtido):
+
+```powershell
+Invoke-RestMethod -Method Patch -Uri 'http://localhost:8081/api/tarefas/fila/concluir' -Headers @{Authorization="Bearer $token"}
+```
+
 ## 10. Cálculo de progresso
 
 O progresso das metas é calculado pelo banco de dados.
@@ -736,7 +777,10 @@ O frontend deve consultar novamente a meta após alterar suas tarefas para obter
 | 403 | Forbidden | Acesso negado |
 | 404 | Not Found | Recurso não encontrado |
 | 409 | Conflict | Conflito de dados |
+| 405 | Method Not Allowed | Método não permitido, quando tratado pelo MVC |
+| 415 | Unsupported Media Type | Tipo de mídia não suportado |
 | 500 | Internal Server Error | Erro interno inesperado |
+| 503 | Service Unavailable | Falha de acesso a recurso de dados tratada |
 
 Respostas 204 não possuem corpo JSON.
 
@@ -854,9 +898,13 @@ O mecanismo de segurança também retorna o cabeçalho:
 }
 ```
 
-### 12.7. Limitações do tratamento de erros
+### 12.7. Erros internos — 500 e 503
 
-Rejeições de CORS e erros internos inesperados podem apresentar formatos diferentes da estrutura JSON padronizada.
+O GlobalExceptionHandler trata exceções inesperadas alcançadas pelo mecanismo MVC com resposta genérica 500, sem expor detalhes internos. `DataAccessResourceFailureException` recebe 503. Exceções HTTP do Spring tratadas como ErrorResponse preservam status e cabeçalhos. Exceções de autenticação e autorização são encaminhadas ao mecanismo de segurança.
+
+### 12.8. Limitações do tratamento de erros
+
+Rejeições de CORS, falhas em filtros e erros fora do alcance do handler podem apresentar formatos diferentes da estrutura JSON padronizada. A resposta 503 foi testada diretamente no handler, não mediante interrupção real do banco.
 
 O frontend deve estar preparado para tratar respostas sem corpo, respostas não JSON e falhas de comunicação.
 
@@ -893,6 +941,7 @@ A API possui configuração restritiva de Cross-Origin Resource Sharing.
 - GET
 - POST
 - PUT
+- PATCH
 - DELETE
 - OPTIONS
 
@@ -1015,10 +1064,11 @@ Os exemplos utilizam credenciais fictícias e não representam uma implementaç�
 - Não possui exclusão de conta pela API.
 - Não possui perfil administrativo.
 - Não possui paginação das listagens.
-- Não possui filtros avançados nos endpoints.
+- Não possui filtros avançados além da busca por título e ID implementada.
 - Não possui limitação de requisições.
 - Não possui endpoint de relatórios.
-- Não possui documentação OpenAPI ou Swagger integrada.
+- Swagger gerado automaticamente, sem descrição exaustiva de todos os códigos de erro.
+- Fila sem controle de consumo concorrente exclusivo.
 - Não possui configuração completa de produção.
 
 Essas funcionalidades poderão ser implementadas em versões futuras.
@@ -1036,13 +1086,25 @@ Essas funcionalidades poderão ser implementadas em versões futuras.
 | CRUD de tarefas | Implementado |
 | Cálculo automático de progresso | Implementado |
 | Validação de dados | Implementado |
-| Tratamento de exceções previstas | Implementado |
+| Tratamento de exceções previstas e 5xx no MVC | Implementado |
+| Fila, buscas e ordenações | Implementado |
+| Swagger / OpenAPI | Validado |
+| Docker Compose | Validado |
 | Controle de acesso | Implementado |
 | CORS | Implementado |
-| Testes automatizados | Aprovados conforme validação informada |
+| Testes automatizados | 203/203 aprovados em 30/11/2026 |
 | Integração com frontend | Pendente |
 
-## 19. Informações do projeto
+## 19. Utilização do Swagger
+
+1. Abra http://localhost:8081/swagger-ui.html no Docker (8080 na execução nativa).
+2. Execute POST /api/auth/login com credenciais de teste válidas.
+3. Copie o token retornado e cole no campo Value do botão Authorize, sem prefixo Bearer.
+4. Execute GET /api/usuarios/me e demais consultas autenticadas.
+
+A auditoria de 30/11/2026 identificou 31 operações e o esquema bearerAuth; o perfil sem token retornou 401. As consultas autenticadas pelo Swagger foram aprovadas conforme validação informada, inclusive fila vazia com `[]`. A documentação é pública no ambiente local e não substitui a política de segurança.
+
+## 20. Informações do projeto
 
 - Projeto: DevTask.
 - Curso: Análise e Desenvolvimento de Sistemas.
