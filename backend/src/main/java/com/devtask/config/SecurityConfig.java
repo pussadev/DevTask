@@ -1,4 +1,3 @@
-
 package com.devtask.config;
 
 import com.devtask.repository.UsuarioRepository;
@@ -78,12 +77,24 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
+                        // Documentacao Swagger
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs",
+                                "/v3/api-docs/**",
+                                "/v3/api-docs.yaml"
+                        ).permitAll()
+
+                        // Cadastro e autenticacao
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/usuarios",
                                 "/api/auth/login"
                         ).permitAll()
 
+                        // Consulta de catalogos
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/categorias",
@@ -92,6 +103,7 @@ public class SecurityConfig {
                                 "/api/tecnologias/**"
                         ).authenticated()
 
+                        // Bloqueio de alteracao dos catalogos
                         .requestMatchers(
                                 "/api/categorias",
                                 "/api/categorias/**",
@@ -99,6 +111,7 @@ public class SecurityConfig {
                                 "/api/tecnologias/**"
                         ).denyAll()
 
+                        // Metas e tarefas
                         .requestMatchers(
                                 "/api/metas",
                                 "/api/metas/**",
@@ -106,6 +119,7 @@ public class SecurityConfig {
                                 "/api/tarefas/**"
                         ).authenticated()
 
+                        // Perfil do usuario autenticado
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/usuarios/me"

@@ -1,4 +1,3 @@
-
 # DevTask — Backend
 
 ## 1. Sobre o projeto
@@ -27,6 +26,8 @@ O backend disponibiliza uma API REST responsável pelas regras de negócio, aute
 | JUnit | Testes automatizados |
 | MockMvc | Testes da API REST |
 | Git e GitHub | Controle de versão |
+| Springdoc OpenAPI 3.2.1 | Documentação Swagger |
+| Docker Compose | Execução isolada da API e banco |
 
 ## 3. Arquitetura
 
@@ -61,6 +62,9 @@ SQL Server
 - Security: implementa autenticação e autorização.
 - Exception: centraliza o tratamento de erros.
 - Config: configura os componentes da aplicação.
+- Interfaces: contratos de consultas estruturadas.
+- Structures: implementações genéricas de fila, busca e ordenação.
+- Service/base: classe abstrata para reaproveitamento do fluxo de consultas.
 
 ## 4. Estrutura de diretórios
 
@@ -76,6 +80,8 @@ SQL Server
     │   │   │   ├── model/
     │   │   │   ├── repository/
     │   │   │   ├── security/
+    │   │   │   ├── interfaces/
+    │   │   │   ├── structures/
     │   │   │   ├── service/
     │   │   │   └── DevtaskApplication.java
     │   │   └── resources/
@@ -90,7 +96,11 @@ SQL Server
     ├── pom.xml
     ├── README.md
     ├── API.md
-    └── TESTES.md
+    ├── TESTES.md
+    ├── ESTRUTURA_DE_DADOS.md
+    ├── POO.md
+    ├── Dockerfile
+    └── .dockerignore
 
 ## 5. Funcionalidades implementadas
 
@@ -149,6 +159,16 @@ Os status disponíveis são:
 - Operações administrativas implementadas na camada de serviço.
 
 As operações de escrita dos catálogos estão bloqueadas pela configuração atual de segurança da API.
+
+### Estruturas de dados
+
+- Fila FIFO de tarefas não concluídas, por data de criação e ID.
+- Consulta e conclusão da próxima tarefa, com atualização do progresso pelo banco.
+- Busca linear por título e busca binária por ID.
+- Bubble Sort para tarefas por prazo e ID; Merge Sort para metas por prioridade decrescente, prazo e ID, e preparação das buscas e fila.
+- Interface `ConsultaEstruturada` e classe abstrata `ConsultaEstruturadaService` (Template Method).
+
+Veja [Estruturas de dados](ESTRUTURA_DE_DADOS.md) e [POO](POO.md). A fila é reconstruída em memória a partir das tarefas persistidas, sem garantia de consumo exclusivo concorrente.
 
 ## 6. Banco de dados
 
@@ -209,7 +229,7 @@ A segurança do backend foi implementada utilizando Spring Security, JWT e BCryp
 | POST | /api/usuarios |
 | POST | /api/auth/login |
 
-As demais operações disponibilizadas exigem autenticação, respeitando as regras de autorização.
+As demais operações disponíveis da API exigem autenticação; seis operações de escrita dos catálogos permanecem bloqueadas. A documentação Swagger/OpenAPI possui caminhos GET públicos específicos, sem liberar os recursos privados.
 
 ### Limitações e melhorias futuras
 
@@ -313,6 +333,10 @@ A API estará disponível, por padrão, em:
 
     http://localhost:8080
 
+### Execução alternativa com Docker
+
+Na raiz do repositório, configure `.env.docker` conforme [guia Docker](../docs/DOCKER.md) e execute `docker compose --env-file .env.docker up -d --build`. A API Docker usa a porta 8081 do host e um banco separado do SQL Server local. O volume preserva dados entre recriações normais dos containers.
+
 ## 11. API REST
 
 A API utiliza JSON como formato de comunicação e os métodos HTTP adequados para cada operação.
@@ -346,9 +370,14 @@ Após realizar o login, o cliente deve enviar o token JWT no cabeçalho Authoriz
 | 403 | Acesso negado |
 | 404 | Recurso não encontrado |
 | 409 | Conflito de dados |
+| 405 | Método não permitido |
+| 415 | Tipo de mídia não suportado |
 | 500 | Erro interno do servidor |
+| 503 | Falha de acesso a recurso de dados tratada |
 
-A documentação detalhada dos endpoints está disponível em API.md.
+A documentação detalhada dos 31 endpoints está disponível em [API.md](API.md). São 2 públicos, 23 autenticados disponíveis e 6 bloqueados.
+
+Swagger UI: http://localhost:8080/swagger-ui.html (nativo) ou http://localhost:8081/swagger-ui.html (Docker). OpenAPI JSON: `/v3/api-docs`. Faça login e informe apenas o token no botão Authorize. A documentação não altera a autorização real dos endpoints.
 
 ## 12. Testes automatizados
 
@@ -365,17 +394,24 @@ O backend possui testes unitários e de integração.
 | ExceptionIntegrationTest | 10 |
 | JwtServiceTest | 12 |
 | SecurityIntegrationTest | 25 |
-| Total | 99 |
+| BubbleSortTest | 16 |
+| BuscaBinariaTest | 16 |
+| BuscaLinearTest | 15 |
+| FilaTest | 12 |
+| MergeSortTest | 17 |
+| EstruturaDadosIntegrationTest | 18 |
+| GlobalExceptionHandlerTest | 10 |
+| Total | 203 |
 
 ### Resultado da validação
 
-- Testes executados: 99.
+- Testes executados: 203 em 16 classes.
 - Falhas: 0.
 - Erros: 0.
 - Testes ignorados: 0.
 - Taxa de aprovação: 100%.
-- Resultado do build: BUILD SUCCESS.
-- Data da validação: 28/11/2026.
+- Resultado da auditoria Surefire: REGRESSAO GERAL APROVADA.
+- Data da validação: 30/11/2026.
 
 Resultado informado pelo responsável pelo desenvolvimento após a execução da suíte.
 
@@ -430,7 +466,10 @@ Os detalhes da estratégia de testes estão disponíveis em TESTES.md.
 | Exception | Concluída |
 | Security - escopo acadêmico | Concluída |
 | Testes automatizados | Concluída |
-| Documentação técnica | Em andamento |
+| Estruturas de dados e POO | Concluída |
+| Docker Compose e persistência | Validados |
+| Swagger e autenticação pela interface | Validados |
+| Documentação técnica | Atualizada, aguardando aplicação local |
 | Versionamento final | Pendente |
 | Integração com frontend | Pendente |
 
