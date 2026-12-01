@@ -15,7 +15,8 @@ Invoke-Docker info --format '{{.ServerVersion}}'
 if (-not (Test-Path docker-compose.yml)) { throw 'docker-compose.yml ausente.' }
 if (-not (Test-Path .env.docker)) {
     # Never rotate credentials for an existing database volume.
-    $existing = & docker volume ls -q --filter 'label=com.docker.compose.project=devtask'
+    $projectName = if ($env:COMPOSE_PROJECT_NAME) { $env:COMPOSE_PROJECT_NAME } else { 'devtask' }
+    $existing = & docker volume ls -q --filter "label=com.docker.compose.project=$projectName"
     if ($LASTEXITCODE -ne 0) { throw 'Falha ao verificar volumes.' }
     if ($existing) { throw 'Volume devtask existente sem .env.docker. Recupere o arquivo original; nao gere novas credenciais.' }
     $sa = 'Aa1!' + (New-Secret).Replace('+','A').Replace('/','B').TrimEnd('=')
