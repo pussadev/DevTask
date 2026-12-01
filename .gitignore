@@ -106,3 +106,7 @@ Desktop.ini
 # ==================================================
 # Fim do arquivo
 # ==================================================
+# Adicionar ao .gitignore existente (nao substituir)
+/devtask-images.tar
+/DevTask-Codigo.zip
+/.env.docker
